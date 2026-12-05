@@ -1,0 +1,41 @@
+{
+  "name": "opic23's apps",
+  "identifier": "io.github.opic23.apps",
+  "subtitle": "",
+  "iconURL": "https://raw.githubusercontent.com/opic23/iphone-apps2/main/apps/Chores/Assets.xcassets/AppIcon.appiconset/icon.png",
+  "tintColor": "#34C759",
+  "website": "https://github.com/opic23/iphone-apps2",
+  "apps": [
+    {
+      "name": "Chores",
+      "bundleIdentifier": "com.consu.chores",
+      "developerName": "opic23",
+      "subtitle": "Chores",
+      "localizedDescription": "Chores",
+      "iconURL": "https://raw.githubusercontent.com/opic23/iphone-apps2/main/apps/Chores/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "tintColor": "#34C759",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-05T01:17:53Z",
+          "downloadURL": "https://github.com/opic23/iphone-apps2/releases/download/build-1/Chores.ipa",
+          "size": 120420,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Build 1"
+        }
+      ],
+      "version": "1.0.1",
+      "versionDate": "2026-12-05T01:17:53Z",
+      "downloadURL": "https://github.com/opic23/iphone-apps2/releases/download/build-1/Chores.ipa",
+      "size": 120420,
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
