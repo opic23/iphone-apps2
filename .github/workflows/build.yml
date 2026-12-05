@@ -1,0 +1,48 @@
+name: Build apps
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["source.json", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apps
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      BUILD: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build every app
+        run: bash tools/build_all.sh
+
+      - name: Publish the .ipa files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$BUILD" dist/*.ipa \
+            --title "Build $BUILD" \
+            --notes "Built from ${GITHUB_SHA::7}"
+
+      - name: Update source.json for SideStore
+        run: python3 tools/make_source.py
+
+      - name: Save source.json
+        run: |
+          git config user.name "app-builder"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "source.json: build $BUILD" || exit 0
+          git pull --rebase
+          git push

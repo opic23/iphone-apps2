@@ -1,0 +1,8 @@
+{
+  "displayName": "Chores",
+  "bundleIdentifier": "com.consu.chores",
+  "version": "1.0",
+  "minOS": "17.0",
+  "tint": "#34C759",
+  "description": "Chores"
+}
